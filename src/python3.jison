@@ -8,10 +8,11 @@
 uppercase               [A-Z]
 lowercase               [a-z]
 digit                   [0-9]
+non_ascii               [^\x00-\x7F]
 
 // identifiers
 identifier              ({xid_start})({xid_continue})*
-xid_start               ("_")|({uppercase})|({lowercase})
+xid_start               ("_")|({uppercase})|({lowercase})|({non_ascii})
 xid_continue            {xid_start}|{digit}
 
 // reserved

@@ -26,6 +26,12 @@ describe('python parser', () => {
     parse('x = 12j\n');
   });
 
+  it('can parse non-ASCII identifiers', () => {
+    const mod = parse('зк = 1\nprint(зк)\n');
+    expect(mod.code).toHaveLength(2);
+    walk(mod);
+  });
+
   it('can parse lambdas with keyword', () => {
     parse('f = (lambda document, **variety: document)\n');
   });
